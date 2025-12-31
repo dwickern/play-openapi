@@ -1,0 +1,26 @@
+# Routes
+# This file defines all application routes (Higher priority routes first)
+# https://www.playframework.com/documentation/latest/ScalaRouting
+# ~~~~
+
+GET     /                           controllers.HomeController.index
+
+POST    /api/users                  controllers.OperationController.createUser()
+GET     /api/users                  controllers.OperationController.getAllUsers()
+GET     /api/users/:id              controllers.OperationController.getUser(id: Int)
+PUT     /api/users/:id              controllers.OperationController.updateUser(id: Int)
+DELETE  /api/users/:id              controllers.OperationController.deleteUser(id: Int)
+
+POST    /swagger/users              controllers.SwaggerController.createUser()
+GET     /swagger/users              controllers.SwaggerController.getAllUsers()
+GET     /swagger/users/:id          controllers.SwaggerController.getUser(id: Int)
+PUT     /swagger/users/:id          controllers.SwaggerController.updateUser(id: Int)
+DELETE  /swagger/users/:id          controllers.SwaggerController.deleteUser(id: Int)
+
+# API routes
+GET     /openapi.json               controllers.ApiController.spec
+GET     /api                        controllers.ApiController.swaggerUiIndex
+GET     /assets/api/*file           controllers.ApiController.swaggerUiAsset(file)
+
+# Map static resources from the /public folder to the /assets URL path
+GET     /assets/*file               controllers.Assets.versioned(path="/public", file: Asset)
